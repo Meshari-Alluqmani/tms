@@ -437,7 +437,7 @@
 
   // the website's names (camelCase) and the database's columns (snake_case)
   var TABLES = {
-    users: { table: 'profiles', cols: ['id', 'email', 'name', 'type', 'company', 'role', 'joined', 'created'], canChange: ['name', 'company'] },
+    users: { table: 'profiles', cols: ['id', 'email', 'name', 'type', 'company', 'phone', 'cr', 'city', 'fleet', 'role', 'joined', 'created'], canChange: ['name', 'company'] },
     vehicles: { table: 'vehicles', cols: ['id', 'owner', 'make', 'model', 'year', 'body', 'plateL', 'plateN', 'km', 'location',
       'istimara', 'fahas', 'insurance', 'oilKm', 'history', 'self', 'created'] },
     bookings: { table: 'bookings', cols: ['id', 'owner', 'vehicleId', 'customer', 'car', 'plate', 'jobs', 'job', 'day', 'time',
@@ -726,13 +726,15 @@
   TMS.signUp = function (u) {
     var email = String(u.email || '').trim().toLowerCase();
     if (mode !== 'supabase' || !sb) {
-      TMS.addUser({ name: u.name, email: email, type: u.type, company: u.company, joined: TMS.fmt(TMS.today()) });
+      TMS.addUser({ name: u.name, email: email, type: u.type, company: u.company, phone: u.phone || '', cr: u.cr || '',
+                    city: u.city || '', fleet: u.fleet || '', joined: TMS.fmt(TMS.today()) });
       var me = { name: u.name, email: email, type: u.type, company: u.company, role: 'user' };
       TMS.signIn(me);
       return Promise.resolve(me);
     }
     return sb.auth.signUp({ email: email, password: u.password,
-                            options: { data: { name: u.name, type: u.type, company: u.company } } }).then(function (r) {
+                            options: { data: { name: u.name, type: u.type, company: u.company,
+                                                phone: u.phone || '', cr: u.cr || '', city: u.city || '', fleet: u.fleet || '' } } }).then(function (r) {
       if (r.error) throw authError(r.error);
       if (!r.data.session) {
         // Supabase still asks for email confirmation (the setting "Confirm email" is on)
@@ -799,6 +801,12 @@
     var all = TMS.load('listings');
     all.forEach(function (l) { if (l.id === id) Object.keys(change).forEach(function (k) { l[k] = change[k]; }); });
     TMS.save('listings', all);
+  };
+  // "+966 55 123 4567", "966551234567" or "055 123 4567" -> "0551234567" (Arabic digits too)
+  TMS.cleanPhone = function (v) {
+    v = String(v || '').replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 1632); }).replace(/[\s\-()]/g, '');
+    if (/^\+?9665\d{8}$/.test(v)) v = '0' + v.replace(/^\+?966/, '');
+    return v;
   };
   TMS.addUser = function (u) {
     var users = TMS.load('users');

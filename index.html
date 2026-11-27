@@ -108,9 +108,8 @@
   <section class="hero" aria-labelledby="heroTitle">
     <div class="container">
       <div class="hero-copy">
-        <p class="eyebrow">For car owners and company fleets in Saudi Arabia</p>
         <h1 id="heroTitle">We remind you. <span class="accent">Then we handle it.</span></h1>
-        <p class="lead">Istimara, Fahas, insurance and service dates in one place. When Fahas or a service is due, our driver collects your car, gets the job done and brings it back. We renew insurance online, and remind you to renew the Istimara in Absher. When you sell, the car's full history goes with it.</p>
+        <p class="lead">Istimara, Fahas, insurance and service dates in one place. When something is due, our driver handles it for you.</p>
         <div class="actions" data-when="guest">
           <a class="btn" href="signup.html#individual">Start with my car</a>
           <a class="btn secondary" href="signup.html#business">I manage a fleet</a>
@@ -203,13 +202,13 @@
                 <rect x="20" y="124" width="236" height="10" fill="#5a9fe8"/>
                 <rect x="84" y="176" width="6" height="86" fill="#174a8c"/>
                 <rect x="238" y="176" width="6" height="86" fill="#174a8c"/>
-                <use href="#car" x="90" y="148" width="150" height="97"/>
+                <g class="lift"><use href="#car" x="90" y="148" width="150" height="97"/></g>
                 <rect x="84" y="238" width="160" height="7" fill="#0f2f5c"/>
                 <use href="#person" x="34" y="184" width="26" height="78" style="--pf:#0f2f5c"/>
                 <rect x="52" y="214" width="14" height="18" rx="2" fill="#fff" stroke="#0f2f5c" stroke-width="2"/>
                 <rect x="55" y="220" width="8" height="2" fill="#0f2f5c"/><rect x="55" y="225" width="6" height="2" fill="#0f2f5c"/>
-                <circle cx="168" cy="150" r="16" fill="#18744a"/>
-                <path d="M160.5 150l5.5 5.5 10-11" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <g class="pop"><circle cx="168" cy="150" r="16" fill="#18744a"/>
+                <path d="M160.5 150l5.5 5.5 10-11" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></g>
                 <use href="#road" x="0" y="262" width="480" height="78"/>
               </svg>
             </div>
@@ -243,8 +242,8 @@
                 <use href="#person" x="94" y="226" width="30" height="92"/>
                 <g fill="none" stroke="#9a5b00" stroke-width="3" stroke-linecap="round"><circle cx="84" cy="272" r="5"/><path d="M88 276l5 5M91 279l-3 3"/></g>
                 <g class="arrive"><use href="#parkedcar" x="0" y="0" width="480" height="340"/></g>
-                <circle cx="214" cy="206" r="16" fill="#18744a"/>
-                <path d="M206.5 206l5.5 5.5 10-11" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <g class="pop"><circle cx="214" cy="206" r="16" fill="#18744a"/>
+                <path d="M206.5 206l5.5 5.5 10-11" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></g>
               </svg>
             </div>
             <div class="phone">
@@ -276,8 +275,8 @@
                 <path d="M62 204h34l12 12-12 12H62z" fill="#174a8c"/>
                 <circle cx="70" cy="216" r="3.4" fill="#fff"/>
                 <use href="#parkedcar" x="0" y="0" width="480" height="340"/>
-                <path d="M226 168l17 6v13c0 11-7.5 18-17 22-9.5-4-17-11-17-22v-13z" fill="#18744a"/>
-                <path d="M218.5 188l5.5 5.5 10-11" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <g class="pop"><path d="M226 168l17 6v13c0 11-7.5 18-17 22-9.5-4-17-11-17-22v-13z" fill="#18744a"/>
+                <path d="M218.5 188l5.5 5.5 10-11" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></g>
               </svg>
             </div>
             <div class="phone">
@@ -320,6 +319,31 @@
           </button>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ 1b. TRUST: why you can hand us your car (comment from the presentation) ============ -->
+  <section class="trust" aria-labelledby="trustTitle">
+    <div class="container">
+      <h2 id="trustTitle">Why you can trust us with your car</h2>
+      <ul class="trust-list">
+        <li>
+          <span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
+          <span><b>Insured from pickup to return</b><span class="tt">Every trip is covered by our insurance.</span></span>
+        </li>
+        <li>
+          <span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
+          <span><b>You see every step</b><span class="tt">Driver booked, job done, car returned: you get an update each time.</span></span>
+        </li>
+        <li>
+          <span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8.5 15l2.5 2.5 4.5-5"/></svg></span>
+          <span><b>Proof of every job</b><span class="tt">Jobs done by our drivers are marked “Verified” in the car’s history.</span></span>
+        </li>
+        <li>
+          <span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+          <span><b>Safe payment through Absher</b><span class="tt">When you buy a car, the seller is paid only after the ownership transfer.</span></span>
+        </li>
+      </ul>
     </div>
   </section>
 

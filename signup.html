@@ -34,7 +34,7 @@
 <main id="main">
   <div class="card panel">
     <h1>Create your account</h1>
-    <p class="muted">It takes one minute. We use your name to greet you each time you log in.</p>
+    <p class="muted">It takes one minute. We use your name to greet you, and your mobile for reminders.</p>
 
     <!-- Form fill-in (Module 5): meaningful title, familiar labels, logical order,
          error messages next to the field, and a clear "how to finish" button -->
@@ -59,14 +59,63 @@
         </p>
       </div>
 
-      <div class="field" id="companyField" hidden>
-        <label for="company">Company name</label>
-        <input id="company" name="company" type="text" autocomplete="organization" aria-describedby="companyError">
-        <p class="error" id="companyError" hidden>
+      <div class="field">
+        <label for="phone">Mobile number</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="16" placeholder="05X XXX XXXX" aria-describedby="phoneHint phoneError">
+        <p class="hint" id="phoneHint">For SMS reminders, and so the driver can call you.</p>
+        <p class="error" id="phoneError" hidden>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
           <span></span>
         </p>
       </div>
+
+      <!-- business accounts only: the company details, grouped together (Module 5: logical grouping) -->
+      <fieldset class="field group" id="companyField" hidden>
+        <legend>Company details</legend>
+        <div class="field">
+          <label for="company">Company name</label>
+          <input id="company" name="company" type="text" autocomplete="organization" aria-describedby="companyError">
+        <p class="error" id="companyError" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          <span></span>
+        </p>
+        </div>
+        <div class="field">
+          <label for="cr">Commercial Registration (CR) number</label>
+          <input id="cr" name="cr" type="text" inputmode="numeric" maxlength="10" autocomplete="off" aria-describedby="crHint crError">
+          <p class="hint" id="crHint">10 digits, as on your CR certificate.</p>
+        <p class="error" id="crError" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          <span></span>
+        </p>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="city">City</label>
+            <select id="city" name="city" aria-describedby="cityError">
+              <option value="">Choose…</option>
+              <option>Riyadh</option><option>Jeddah</option><option>Makkah</option><option>Madinah</option>
+              <option>Dammam</option><option>Yanbu</option><option value="Other">Other city</option>
+            </select>
+        <p class="error" id="cityError" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          <span></span>
+        </p>
+          </div>
+          <div class="field">
+            <label for="fleet">Number of vehicles</label>
+            <select id="fleet" name="fleet" aria-describedby="fleetError">
+              <option value="">Choose…</option>
+              <option value="2-10">2 to 10</option><option value="11-50">11 to 50</option>
+              <option value="51-200">51 to 200</option><option value="200+">More than 200</option>
+            </select>
+        <p class="error" id="fleetError" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          <span></span>
+        </p>
+          </div>
+        </div>
+      </fieldset>
 
       <div class="field">
         <label for="email">Email</label>
@@ -114,6 +163,10 @@
   var email = document.getElementById('email');
   var pw = document.getElementById('password');
   var typeBiz = document.getElementById('typeBiz');
+  var phone = document.getElementById('phone');
+  var cr = document.getElementById('cr');
+  var city = document.getElementById('city');
+  var fleet = document.getElementById('fleet');
 
   // Business accounts also need the company name
   function syncType() {
@@ -158,18 +211,41 @@
       if (TMS.mode() !== 'supabase' && TMS.findUser(v)) return 'There is already an account with this email. Log in instead.';
       return '';
     },
+    phone: function () {
+      var v = TMS.cleanPhone(phone.value);
+      if (!phone.value.trim()) return 'Enter your mobile number.';
+      if (!/^05\d{8}$/.test(v)) return 'Enter a Saudi mobile number: 10 digits starting with 05, for example 0551234567.';
+      return '';
+    },
+    cr: function () {
+      if (!typeBiz.checked) return '';
+      var v = cr.value.replace(/\s/g, '');
+      if (!v) return 'Enter the CR number of your company.';
+      if (!/^\d{10}$/.test(v)) return 'The CR number is 10 digits, for example 4030123456.';
+      return '';
+    },
+    city: function () {
+      if (!typeBiz.checked) return '';
+      return city.value ? '' : 'Choose the city where your vehicles are.';
+    },
+    fleet: function () {
+      if (!typeBiz.checked) return '';
+      return fleet.value ? '' : 'Choose about how many vehicles you have.';
+    },
     password: function () {
       if (!pw.value) return 'Choose a password.';
       if (pw.value.length < 6) return 'Your password needs at least 6 characters.';
       return '';
     }
   };
-  var inputs = { name: name, company: company, email: email, password: pw };
+  var inputs = { name: name, phone: phone, company: company, cr: cr, city: city, fleet: fleet, email: email, password: pw };
 
   // once an error shows, check again while the user types, so it clears as soon as it is fixed
   Object.keys(inputs).forEach(function (k) {
-    inputs[k].addEventListener('input', function () {
-      if (inputs[k].hasAttribute('aria-invalid')) setError(inputs[k], checks[k]());
+    ['input', 'change'].forEach(function (ev) {
+      inputs[k].addEventListener(ev, function () {
+        if (inputs[k].hasAttribute('aria-invalid')) setError(inputs[k], checks[k]());
+      });
     });
   });
 
@@ -192,7 +268,11 @@
       name: name.value.trim().replace(/\s+/g, ' '),
       email: email.value.trim().toLowerCase(),
       type: type,
-      company: type === 'business' ? company.value.trim() : ''
+      company: type === 'business' ? company.value.trim() : '',
+      phone: TMS.cleanPhone(phone.value),
+      cr: type === 'business' ? cr.value.replace(/\s/g, '') : '',
+      city: type === 'business' ? city.value : '',
+      fleet: type === 'business' ? fleet.value : ''
     };
     user.password = pw.value;
     var btn = form.querySelector('button[type="submit"]');

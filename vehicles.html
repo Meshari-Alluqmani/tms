@@ -186,11 +186,11 @@
           <input id="cPlateL" type="text" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="cPlateHint cPlateError">
         </div>
         <div>
-          <label for="cPlateN" class="sublabel">Numbers</label>
+          <label for="cPlateN" class="sublabel">Numbers (1 to 4)</label>
           <input id="cPlateN" type="text" inputmode="numeric" maxlength="4" autocomplete="off" aria-describedby="cPlateHint cPlateError">
         </div>
       </div>
-      <p class="hint" id="cPlateHint">3 letters and up to 4 numbers, for example A J K and 2847. You can type the letters in Arabic.</p>
+      <p class="hint" id="cPlateHint">3 letters and 1 to 4 numbers, for example A J K and 2847, or A J K and 5. You can type the letters in Arabic.</p>
       <p class="error" id="cPlateError" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span></span></p>
     </fieldset>
 
@@ -905,7 +905,7 @@
     if (!L || !N) e.cPlate = 'Enter the 3 letters and the numbers of the plate.';
     else if (!/^[A-Z]{3}$/.test(L)) e.cPlate = 'The plate needs exactly 3 letters, for example A J K.';
     else if (bad.length) e.cPlate = 'Saudi plates do not use the letter ' + bad[0] + '. They use: ' + TMS.PLATE_LETTERS.split('').join(' ') + '.';
-    else if (!/^\d{1,4}$/.test(N)) e.cPlate = 'The plate number is 1 to 4 digits, for example 2847.';
+    else if (!/^\d{1,4}$/.test(N)) e.cPlate = 'The plate number is 1 to 4 digits, for example 2847 or 5.';
     else if (myVehicles().some(function (x) { return x.id !== editingId && x.plateL === L && String(x.plateN) === N; }))
       e.cPlate = 'You already added a ' + CAR + ' with this plate.';
     var km = digits('cKm');

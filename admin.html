@@ -250,11 +250,14 @@
   /* ---------- users ---------- */
   function renderUsers() {
     var vehicles = TMS.load('vehicles');
-    $('usersTable').innerHTML = '<table><thead><tr><th>Name</th><th>Email</th><th>Account</th><th>Company</th><th>Vehicles</th><th>Joined</th></tr></thead><tbody>' +
+    $('usersTable').innerHTML = '<table><thead><tr><th>Name</th><th>Email</th><th>Mobile</th><th>Account</th><th>Company</th><th>Vehicles</th><th>Joined</th></tr></thead><tbody>' +
       TMS.load('users').map(function (u) {
         var n = vehicles.filter(function (v) { return v.owner === u.email; }).length;
-        return '<tr><td><b>' + esc(u.name) + '</b></td><td>' + esc(u.email) + '</td><td>' + (u.type === 'business' ? 'Business' : 'Individual') + '</td>' +
-               '<td>' + (u.company ? esc(u.company) : '<span class="muted">None</span>') + '</td><td class="num">' + n + '</td><td class="nowrap">' + esc(u.joined) + '</td></tr>';
+        var sub = [u.cr ? 'CR ' + u.cr : '', u.city || '', u.fleet ? u.fleet.replace('-', '–') + ' vehicles' : ''].filter(Boolean).join(' · ');
+        return '<tr><td><b>' + esc(u.name) + '</b></td><td>' + esc(u.email) + '</td>' +
+               '<td class="nowrap">' + (u.phone ? '<a href="tel:' + esc(u.phone) + '">' + esc(u.phone) + '</a>' : '<span class="muted">Not given</span>') + '</td>' +
+               '<td>' + (u.type === 'business' ? 'Business' : 'Individual') + '</td>' +
+               '<td>' + (u.company ? esc(u.company) + (sub ? '<span class="cellsub">' + esc(sub) + '</span>' : '') : '<span class="muted">None</span>') + '</td><td class="num">' + n + '</td><td class="nowrap">' + esc(u.joined) + '</td></tr>';
       }).join('') + '</tbody></table>';
   }
 
